@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề thi thử THPT Yên Mỹ - Hưng Yên</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 950px; margin: 0 auto; padding: 20px; background-color: #f0f2f5; color: #333; }
+        .page { display: none; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .active { display: block; }
+        h1, h2 { color: #1a73e8; text-align: center; text-transform: uppercase; margin-bottom: 10px; }
+        .section-title { color: #e67e22; font-weight: bold; border-bottom: 2px solid #e67e22; padding-bottom: 5px; margin: 30px 0 15px 0; text-transform: uppercase; }
+        .passage { background: #f8f9fa; border-left: 6px solid #1a73e8; padding: 20px; margin: 20px 0; white-space: pre-wrap; text-align: justify; border-radius: 0 8px 8px 0; }
+        .question { margin-bottom: 30px; padding: 15px; border-bottom: 1px solid #eee; }
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .option { padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.2s; background: #fff; }
+        .option:hover:not(.locked) { border-color: #1a73e8; background: #f1f7fe; }
+        
+        /* Trạng thái khi học sinh chọn bài (Chưa báo đúng sai) */
+        .selected { background-color: #e8f0fe !important; border-color: #1a73e8 !important; font-weight: bold; color: #1a73e8; }
+        .locked { cursor: default; pointer-events: none; }
+        
+        .nav-btns { display: flex; justify-content: space-between; margin-top: 30px; }
+        button { padding: 12px 25px; cursor: pointer; background-color: #1a73e8; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 16px; }
+        button:hover { background-color: #1557b0; }
+        input[type="text"] { width: 100%; padding: 12px; margin: 15px 0; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; box-sizing: border-box; }
+        .full-text-box { background: #fffde7; padding: 15px; border: 1px dashed #fbc02d; border-radius: 8px; margin-top: 10px; font-size: 0.95em; line-height: 1.8; }
+        
+        /* CSS cho phần danh sách câu sai ở trang cuối */
+        .wrong-list { text-align: left; margin-top: 30px; background: #fff5f5; padding: 20px; border-radius: 8px; border: 1px solid #feb2b2; }
+        .wrong-item { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed #fecdd3; }
+        .wrong-q-title { font-weight: bold; color: #c53030; }
+        
+        @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div id="page-welcome" class="page active">
+        <h1>TRƯỜNG THPT YÊN MỸ - HƯNG YÊN</h1>
+        <h2>ĐỀ KHẢO SÁT CHẤT LƯỢNG LẦN 2</h2>
+        <div style="margin-top: 50px; text-align: center;">
+            <p>Vui lòng nhập họ tên học sinh để bắt đầu làm bài:</p>
+            <input type="text" id="student-name" placeholder="Họ và tên của bạn...">
+            <button onclick="startQuiz()" style="width: 200px; margin-top: 10px;">BẮT ĐẦU</button>
+        </div>
+    </div>
+
+    <div id="page-1" class="page">
+        <div class="section-title">PHẦN I. ĐIỀN TỪ QUẢNG CÁO (CÂU 1-6)</div>
+        <div class="passage">
+<b>COMMUNITY CORE: REIMAGINING BELONGING</b>
+
+Local initiatives (1) ____ when residents unite in meaningful ways! CommunityCore unveils a(n) (2) ____ that revolutionizes neighborhood dynamics. We celebrate stories (3) ____ communities from isolation to vibrant connection. Our dedicated team is well-versed in (4) ____ grassroots development, which fuels our innovative approach to building stronger neighborhoods.
+
+The platform enables neighborhoods to (5) ____ alive through collaborative projects, from local festivals to sustainability initiatives. The program instructs members (6) ____ constantly feedback about their experiences, ensuring continuous improvement. Through our framework, we've witnessed elderly residents finding new purpose, young families creating support networks, and businesses strengthening local economies.
+Transform your community today: communitycore.io.
+        </div>
+
+        <div class="question" data-id="1" data-ans="D" data-title="Question 1 (Phần điền từ Quảng cáo)"><p><b>Question 1.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. flourished</div><div class="option" onclick="check(this, 'B')">B. flourishes</div><div class="option" onclick="check(this, 'C')">C. flourishing</div><div class="option" onclick="check(this, 'D')">D. flourish</div></div></div>
+        <div class="question" data-id="2" data-ans="C" data-title="Question 2 (Phần điền từ Quảng cáo)"><p><b>Question 2.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. digital cutting-edge framework</div><div class="option" onclick="check(this, 'B')">B. framework digital cutting-edge</div><div class="option" onclick="check(this, 'C')">C. cutting-edge digital framework</div><div class="option" onclick="check(this, 'D')">D. framework cutting-edge digital</div></div></div>
+        <div class="question" data-id="3" data-ans="D" data-title="Question 3 (Phần điền từ Quảng cáo)"><p><b>Question 3.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. that are led</div><div class="option" onclick="check(this, 'B')">B. to lead</div><div class="option" onclick="check(this, 'C')">C. which lead</div><div class="option" onclick="check(this, 'D')">D. led</div></div></div>
+        <div class="question" data-id="4" data-ans="A" data-title="Question 4 (Phần điền từ Quảng cáo)"><p><b>Question 4.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. in</div><div class="option" onclick="check(this, 'B')">B. about</div><div class="option" onclick="check(this, 'C')">C. by</div><div class="option" onclick="check(this, 'D')">D. to</div></div></div>
+        <div class="question" data-id="5" data-ans="D" data-title="Question 5 (Phần điền từ Quảng cáo)"><p><b>Question 5.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. put</div><div class="option" onclick="check(this, 'B')">B. make</div><div class="option" onclick="check(this, 'C')">C. bring</div><div class="option" onclick="check(this, 'D')">D. come</div></div></div>
+        <div class="question" data-id="6" data-ans="A" data-title="Question 6 (Phần điền từ Quảng cáo)"><p><b>Question 6.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. to submit</div><div class="option" onclick="check(this, 'B')">B. submit</div><div class="option" onclick="check(this, 'C')">C. submitting</div><div class="option" onclick="check(this, 'D')">D. to submitting</div></div></div>
+        <div class="nav-btns"><span></span><button onclick="nextPage(2)">Trang tiếp theo</button></div>
+    </div>
+
+    <div id="page-2" class="page">
+        <div class="section-title">PHẦN II. ĐỌC HIỂU (PASSAGE 1 - CÂU 7-16)</div>
+        <div class="passage">
+In the bustling alleyways of rapidly developing nations, a silent social contract exists. It is played out over bowls of noodles and cups of strong coffee, where cash changes hands without the whir of a receipt printer. This is the shadow economy, a vast, nebulous zone where tax evasion is not viewed as theft, but as a pragmatic adjustment to reality. For many, under-declaring income is not an act of malice; it is a normalized defense mechanism against a system perceived as inefficient or corrupt.
+
+The psychology behind this normalization is complex. [I] It stems from a concept known as <b>"fiscal exchange theory,"</b> which posits that tax compliance is directly linked to the perceived quality of public services. When citizens see potholed roads, underfunded schools, and official extravagance, the moral obligation to pay taxes dissolves. It is replaced by a cynical rationality: "Why should I feed a system that does not feed me?" Consequently, fraud becomes a socially acceptable rebellion, a way for the "little guy" to level the playing field against a monolithic state.
+
+However, the aggregate effect of this individual rationality is collectively disastrous. [II] It creates a vicious cycle: low tax revenue leads to poor public services, which in turn fuels further evasion. <u>Moreover, it distorts market competition. Honest businesses that comply with regulations find themselves undercut by competitors who treat tax evasion as a margin of profit.</u> This creates an environment where integrity is penalized and deceit is rewarded, fundamentally warping the economic structure.
+
+Addressing this requires more than just punitive measures; it demands a restoration of the social contract. Governments often resort to technological crackdowns, forcing digital payments to track transactions. [III] Without a corresponding increase in transparency and accountability, such measures are viewed as oppressive rather than corrective. True normalization of tax compliance will only occur when the state is viewed not as a predator, but as a partner. Until the populace believes that their contribution serves the common good rather than private pockets, the shadow economy will remain an enduring, if not dominant, feature of the landscape. [IV]
+        </div>
+
+        <div class="question" data-id="7" data-ans="B" data-title="Question 7 (Bài đọc Shadow Economy)"><p><b>Question 7.</b> According to paragraph 1, the shadow economy is described as</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. a malicious attempt by criminals to undermine the government</div>
+            <div class="option" onclick="check(this, 'B')">B. a pragmatic response where evading taxes is socially accepted</div>
+            <div class="option" onclick="check(this, 'C')">C. a zone exclusively for illegal activities and contraband goods</div>
+            <div class="option" onclick="check(this, 'D')">D. a result of the technological failure of receipt printers</div>
+        </div></div>
+
+        <div class="question" data-id="8" data-ans="C" data-title="Question 8 (Bài đọc Shadow Economy)"><p><b>Question 8.</b> Which of the following best summarises paragraph 2?</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. Citizens believe that potholed roads and underfunded schools are the signs of corrupt government and the direct result of their refusal to pay taxes.</div>
+            <div class="option" onclick="check(this, 'B')">B. Fiscal exchange theory suggests that people evade taxes primarily because they are naturally greedy and rebellious.</div>
+            <div class="option" onclick="check(this, 'C')">C. The normalization of tax fraud is driven by a lack of trust in the government's ability to utilize funds effectively.</div>
+            <div class="option" onclick="check(this, 'D')">D. The &quot;little guy&quot; usually wins against the state by hiding income, which is celebrated as a major victory for the economy.</div>
+        </div></div>
+
+        <div class="question" data-id="9" data-ans="A" data-title="Question 9 (Bài đọc Shadow Economy)"><p><b>Question 9.</b> Which of the following is NOT mentioned as a consequence of the shadow economy in paragraph 3?</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. It leads to an immediate increase in government punitive raids.</div>
+            <div class="option" onclick="check(this, 'B')">B. It causes a reduction in the quality of public services.</div>
+            <div class="option" onclick="check(this, 'C')">C. It creates an economic environment where integrity is punished.</div>
+            <div class="option" onclick="check(this, 'D')">D. It puts honest businesses at a competitive disadvantage.</div>
+        </div></div>
+
+        <div class="question" data-id="10" data-ans="A" data-title="Question 10 (Bài đọc Shadow Economy)"><p><b>Question 10.</b> The word "nebulous" in paragraph 1 mostly means</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. vague and ill-defined</div>
+            <div class="option" onclick="check(this, 'B')">B. bright and optimistic</div>
+            <div class="option" onclick="check(this, 'C')">C. strict and rigid</div>
+            <div class="option" onclick="check(this, 'D')">D. distinct and clear</div>
+        </div></div>
+
+        <div class="question" data-id="11" data-ans="D" data-title="Question 11 (Bài đọc Shadow Economy)"><p><b>Question 11.</b> The word "It" in paragraph 2 refers to</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. The perceived quality</div>
+            <div class="option" onclick="check(this, 'B')">B. The fiscal exchange theory</div>
+            <div class="option" onclick="check(this, 'C')">C. The official extravagance</div>
+            <div class="option" onclick="check(this, 'D')">D. The moral obligation</div>
+        </div></div>
+
+        <div class="question" data-id="12" data-ans="B" data-title="Question 12 (Bài đọc Shadow Economy)"><p><b>Question 12.</b> Which of the following best paraphrases the <u>underlined sentence</u> in paragraph 3?</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. Despite complying with regulations, honest businesses profit more than those who treat evasion as a margin.</div>
+            <div class="option" onclick="check(this, 'B')">B. Honest businesses are undercut by rivals because the latter use tax evasion to increase their profit margins.</div>
+            <div class="option" onclick="check(this, 'C')">C. Honest businesses and tax-evading competitors suffer equally because the market competition is distorted.</div>
+            <div class="option" onclick="check(this, 'D')">D. Competitors who evade taxes are often undercut by honest businesses that strictly follow regulations.</div>
+        </div></div>
+
+        <div class="question" data-id="13" data-ans="A" data-title="Question 13 (Bài đọc Shadow Economy)"><p><b>Question 13.</b> According to the passage, the "vicious cycle" mentioned in paragraph 3 involves</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. poor public services causing low tax compliance, which further degrades services</div>
+            <div class="option" onclick="check(this, 'B')">B. the government increasing taxes to punish those who have evaded them</div>
+            <div class="option" onclick="check(this, 'C')">C. honest businesses forcing the government to lower taxes for everyone</div>
+            <div class="option" onclick="check(this, 'D')">D. high tax revenue leading to government corruption and further erosion of trust among citizens</div>
+        </div></div>
+
+        <div class="question" data-id="14" data-ans="B" data-title="Question 14 (Bài đọc Shadow Economy)"><p><b>Question 14.</b> Which of the following can be inferred from the passage regarding government solutions?</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. The shadow economy will disappear gradually as the country becomes increasingly developed with the advancement of technology and globalization.</div>
+            <div class="option" onclick="check(this, 'B')">B. Enhancing accountability and transparency in governance is as crucial as monitoring financial transactions to improve compliance.</div>
+            <div class="option" onclick="check(this, 'C')">C. Technology is undeniably the most effective way to raise people's awareness of tax evasion.</div>
+            <div class="option" onclick="check(this, 'D')">D. Increasing penalties for tax evasion will restore the public's trust in the state and oppress the violators, upgrading the services and living standards.</div>
+        </div></div>
+
+        <div class="question" data-id="15" data-ans="B" data-title="Question 15 (Bài đọc Shadow Economy)"><p><b>Question 15.</b> Where in the passage does the following sentence best fit? <br><i>"This approach, however, creates a paradox where the state tightens its grip, yet the sand continues to slip through its fingers."</i></p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. [II]</div>
+            <div class="option" onclick="check(this, 'B')">B. [III]</div>
+            <div class="option" onclick="check(this, 'C')">C. [I]</div>
+            <div class="option" onclick="check(this, 'D')">D. [IV]</div>
+        </div></div>
+
+        <div class="question" data-id="16" data-ans="B" data-title="Question 16 (Bài đọc Shadow Economy)"><p><b>Question 16.</b> Which of the following best summarises the passage?</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. Small business owners are the primary victims of the shadow economy because they cannot compete with large corporations that evade taxes.</div>
+            <div class="option" onclick="check(this, 'B')">B. Tax evasion is normalized in some economies due to a broken social contract, and solving it requires rebuilding trust, not just enforcement.</div>
+            <div class="option" onclick="check(this, 'C')">C. The shadow economy is a criminal enterprise that requires strict digital surveillance and heavy fines to eliminate completely from society.</div>
+            <div class="option" onclick="check(this, 'D')">D. Fiscal exchange theory proves that governments should stop collecting taxes until they can guarantee perfect public services for all citizens.</div>
+        </div></div>
+        <div class="nav-btns"><button onclick="nextPage(1)">Quay lại</button><button onclick="nextPage(3)">Trang tiếp theo</button></div>
+    </div>
+
+    <div id="page-3" class="page">
+        <div class="section-title">PHẦN III. ĐỌC HIỂU (PASSAGE 2 - CÂU 17-24)</div>
+        <div class="passage">
+<b>Virtue signaling</b> refers to the act of publicly expressing moral values or social concerns primarily to gain approval or enhance one's image, rather than to create meaningful change. In the age of social media, this phenomenon has become increasingly visible, as platforms encourage brief, performative expressions of identity and belief. Users may share hashtags, repost trending opinions, or condemn controversial figures in highly emotional language, often without engaging deeply with the underlying issues. <u>While such actions can raise awareness, they frequently prioritize visibility over substance.</u>
+
+One reason virtue signaling thrives online is the low cost of participation. Posting a message or changing a profile picture requires minimal effort, yet it can generate social validation in the form of likes, shares, and supportive comments. This dynamic risks reducing complex moral debates to simplified slogans, where nuance is sacrificed for popularity. As a result, discussions may become polarized, with individuals more focused on appearing morally superior than on listening to opposing perspectives.
+
+However, it would be misleading to dismiss all public moral expression as insincere. In some cases, what appears to be virtue signaling can serve as a gateway to genuine engagement, encouraging people to learn more or contribute to social causes in concrete ways. The challenge lies in distinguishing between symbolic gestures and sustained commitment. Moral expression becomes meaningful when it is accompanied by consistent behavior, critical reflection, and a willingness to accept personal cost.
+
+Ultimately, the problem with virtue signaling is not that people care about ethical issues, but that moral discourse can be transformed into a performance. When moral identity becomes a brand, individuals must shift from asking how they appear to others to considering how their actions contribute to real-world change.
+        </div>
+
+        <div class="question" data-id="17" data-ans="A" data-title="Question 17 (Bài đọc Virtue Signaling)"><p><b>Question 17.</b> The word "substance" in paragraph 1 mostly means</p><div class="options"><div class="option" onclick="check(this, 'A')">A. depth</div><div class="option" onclick="check(this, 'B')">B. opinions</div><div class="option" onclick="check(this, 'C')">C. popularity</div><div class="option" onclick="check(this, 'D')">D. speed</div></div></div>
+        <div class="question" data-id="18" data-ans="C" data-title="Question 18 (Bài đọc Virtue Signaling)"><p><b>Question 18.</b> Which of the following is NOT mentioned in paragraph 1 as a way people perform virtue signaling?</p><div class="options"><div class="option" onclick="check(this, 'A')">A. posting a message</div><div class="option" onclick="check(this, 'B')">B. changing a profile picture</div><div class="option" onclick="check(this, 'C')">C. participating in debates</div><div class="option" onclick="check(this, 'D')">D. reposting trending opinions</div></div></div>
+        <div class="question" data-id="19" data-ans="D" data-title="Question 19 (Bài đọc Virtue Signaling)"><p><b>Question 19.</b> The word "they" in paragraph 1 refers to</p><div class="options"><div class="option" onclick="check(this, 'A')">A. emotional expressions</div><div class="option" onclick="check(this, 'B')">B. social platforms</div><div class="option" onclick="check(this, 'C')">C. performative actions</div><div class="option" onclick="check(this, 'D')">D. hashtags and opinions</div></div></div>
+        <div class="question" data-id="20" data-ans="A" data-title="Question 20 (Bài đọc Virtue Signaling)"><p><b>Question 20.</b> Which of the following best paraphrases the <u>underlined sentence</u> in paragraph 1?</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. Intellectual depth in ethical discussions is often lost when people prioritize viral catchphrases over the subtle complexities of the issues.</div>
+            <div class="option" onclick="check(this, 'B')">B. Sophisticated perspectives are sometimes abandoned because the digital environment encourages individuals to adopt popular but shallow expressions of their beliefs.</div>
+            <div class="option" onclick="check(this, 'C')">C. The tendency to favor widely shared viewpoints frequently leads to a decrease in the analytical quality of modern moral conversations.</div>
+            <div class="option" onclick="check(this, 'D')">D. Public interest in simplified messages can potentially undermine the sophisticated arguments required to address challenging and multifaceted social problems.</div>
+        </div></div>
+        <div class="question" data-id="21" data-ans="C" data-title="Question 21 (Bài đọc Virtue Signaling)"><p><b>Question 21.</b> The word "dismiss" in paragraph 3 is OPPOSITE in meaning to</p><div class="options"><div class="option" onclick="check(this, 'A')">A. justify</div><div class="option" onclick="check(this, 'B')">B. ignore</div><div class="option" onclick="check(this, 'C')">C. value</div><div class="option" onclick="check(this, 'D')">D. encourage</div></div></div>
+        <div class="question" data-id="22" data-ans="D" data-title="Question 22 (Bài đọc Virtue Signaling)"><p><b>Question 22.</b> Which of the following is TRUE according to paragraph 3?</p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. Public declarations of morality are generally viewed as having a very superficial nature.</div>
+            <div class="option" onclick="check(this, 'B')">B. Meaningful involvement with a cause often starts with a simple gesture on digital platforms.</div>
+            <div class="option" onclick="check(this, 'C')">C. The value of an ethical statement decreases once it is shared on a proper public website.</div>
+            <div class="option" onclick="check(this, 'D')">D. Initial symbolic gestures can potentially evolve into more profound forms of social activism.</div>
+        </div></div>
+        <div class="question" data-id="23" data-ans="D" data-title="Question 23 (Bài đọc Virtue Signaling)"><p><b>Question 23.</b> Which paragraph mentions the criteria for moral expression to be considered significant?</p><div class="options"><div class="option" onclick="check(this, 'A')">A. Paragraph 4</div><div class="option" onclick="check(this, 'B')">B. Paragraph 2</div><div class="option" onclick="check(this, 'C')">C. Paragraph 1</div><div class="option" onclick="check(this, 'D')">D. Paragraph 3</div></div></div>
+        <div class="question" data-id="24" data-ans="C" data-title="Question 24 (Bài đọc Virtue Signaling)"><p><b>Question 24.</b> Which paragraph mentions the risk of moral identity becoming a brand?</p><div class="options"><div class="option" onclick="check(this, 'A')">A. Paragraph 1</div><div class="option" onclick="check(this, 'B')">B. Paragraph 3</div><div class="option" onclick="check(this, 'C')">C. Paragraph 4</div><div class="option" onclick="check(this, 'D')">D. Paragraph 2</div></div></div>
+        <div class="nav-btns"><button onclick="nextPage(2)">Quay lại</button><button onclick="nextPage(4)">Trang tiếp theo</button></div>
+    </div>
+
+    <div id="page-4" class="page">
+        <div class="section-title">PHẦN IV. SẮP XẾP CÂU & TỜ RƠI (CÂU 25-35)</div>
+        
+        <div class="question" data-id="25" data-ans="A" data-title="Question 25 (Sắp xếp câu về Thú nuôi)"><p><b>Question 25.</b> Mark the best arrangement of sentences to make a meaningful text:</p>
+            <div class="full-text-box">
+                a. The animal's presence introduced a form of companionship that made ordinary moments feel more grounded and purposeful.<br>
+                b. This growing bond also influenced how I approached challenges, making patience and consistency feel less like obligations and more like habits.<br>
+                c. Adopting a pet quietly altered the rhythm of my daily life, as responsibility began to replace routine convenience.<br>
+                d. Over time, the experience revealed how shared dependence can create meaning without the need for dramatic change.<br>
+                e. Through repeated acts of care, trust emerged naturally, shaping my behaviour and encouraging greater attentiveness.
+            </div>
+            <div class="options"><div class="option" onclick="check(this, 'A')">A. c-a-e-b-d</div><div class="option" onclick="check(this, 'B')">B. c-b-e-a-d</div><div class="option" onclick="check(this, 'C')">C. e-d-b-a-c</div><div class="option" onclick="check(this, 'D')">D. e-a-d-b-c</div></div>
+        </div>
+
+        <div class="question" data-id="26" data-ans="B" data-title="Question 26 (Sắp xếp câu Bức thư)"><p><b>Question 26.</b> Mark the best arrangement of sentences to make a meaningful letter:</p>
+            <div class="full-text-box">
+                <b>Dear Linh,</b><br>
+                a. Here in An Binh, the air remains clear, and the quiet streets and open fields offer a calm contrast to the constant noise and haze of the city.<br>
+                b. Take care of yourself, and remember you always have a peaceful place waiting for you.<br>
+                c. Since a short break could help you recharge, you could spend a few days here, where mornings begin with fresh air instead of traffic fumes.<br>
+                d. We can take slow walks by the river and enjoy simple meals at home, which often makes time feel less rushed.<br>
+                e. Hearing about the thick smog in Hanoi lately made me worry, especially when daily life there has become so choked by air pollution.<br>
+                <b>Warmly,<br>Minh</b>
+            </div>
+            <div class="options"><div class="option" onclick="check(this, 'A')">A. a-d-c-e-b</div><div class="option" onclick="check(this, 'B')">B. e-a-c-d-b</div><div class="option" onclick="check(this, 'C')">C. e-c-a-d-b</div><div class="option" onclick="check(this, 'D')">D. a-e-c-d-b</div></div>
+        </div>
+
+        <div class="question" data-id="27" data-ans="D" data-title="Question 27 (Sắp xếp hội thoại Ô nhiễm)"><p><b>Question 27.</b> Mark the best arrangement of utterances to make a meaningful exchange:</p>
+            <div class="full-text-box">
+                a. Minh: Prolonged exposure can affect our lungs, especially for children and older people.<br>
+                b. Lan: I noticed that too, and it's worrying how often these pollution alerts appear now.<br>
+                c. Minh: Hopefully, stricter controls and public awareness will help reduce this problem over time.<br>
+                d. Lan: That's why I'm limiting outdoor activities and wearing a mask when I go out.<br>
+                e. Minh: The high concentration of fine dust today makes the air feel heavy and unhealthy.
+            </div>
+            <div class="options"><div class="option" onclick="check(this, 'A')">A. a-d-e-b-c</div><div class="option" onclick="check(this, 'B')">B. a-b-c-d-e</div><div class="option" onclick="check(this, 'C')">C. e-d-b-a-c</div><div class="option" onclick="check(this, 'D')">D. e-b-a-d-c</div></div>
+        </div>
+
+        <div class="question" data-id="28" data-ans="B" data-title="Question 28 (Sắp xếp hội thoại Sức khỏe)"><p><b>Question 28.</b> Mark the best arrangement of utterances to make a meaningful exchange:</p>
+            <div class="full-text-box">
+                a. Nam: That is why relying solely on eye-catching advertisements can easily lead consumers to form misleading assumptions about a product's effectiveness.<br>
+                b. Huy: I agree, especially when exaggerated claims often circulate more widely than carefully verified scientific findings.<br>
+                c. Nam: Recently, I have noticed that online platforms are flooded with promotional content for wellness products whose benefits are not always supported by reliable evidence.
+            </div>
+            <div class="options"><div class="option" onclick="check(this, 'A')">A. c-a-b</div><div class="option" onclick="check(this, 'B')">B. c-b-a</div><div class="option" onclick="check(this, 'C')">C. b-c-a</div><div class="option" onclick="check(this, 'D')">D. a-b-c</div></div>
+        </div>
+
+        <div class="question" data-id="29" data-ans="A" data-title="Question 29 (Sắp xếp câu Mean World Syndrome)"><p><b>Question 29.</b> Mark the best arrangement of sentences to make a meaningful text:</p>
+            <div class="full-text-box">
+                a. This distorted view is reinforced when sensational stories dominate media coverage, while ordinary acts of kindness receive far less attention.<br>
+                b. <b>Mean World Syndrome</b> refers to a psychological condition in which constant exposure to negative news gradually shapes an individual's perception of reality.<br>
+                c. Over time, this mindset may influence behaviour, causing people to withdraw socially and make decisions driven more by fear than by evidence.<br>
+                d. As people consume a steady stream of reports about crime, conflict, and disaster, they may begin to assume that such events are more common than they truly are.<br>
+                e. Consequently, the world can appear increasingly hostile, leading individuals to develop heightened anxiety and mistrust toward others.
+            </div>
+            <div class="options"><div class="option" onclick="check(this, 'A')">A. b-d-a-e-c</div><div class="option" onclick="check(this, 'B')">B. b-c-a-d-e</div><div class="option" onclick="check(this, 'C')">C. b-a-e-d-c</div><div class="option" onclick="check(this, 'D')">D. b-a-c-e-d</div></div>
+        </div>
+
+        <div class="section-title">TỜ RƠI: TAKE CARE OF YOUR MIND! (CÂU 30-35)</div>
+        <div class="passage">
+<b>Take Care of Your Mind!</b>
+Mental health is just as important as physical health. (30) ____ your mental well-being can lead to a happier, more fulfilling life.
+Facts and figures: According to the World Health Organization, 1 in 4 people will experience a mental health issue at (31) ____ point in their lives. Stress and anxiety are on the rise, especially among young adults.
+Positive action!
+• Engage in daily mindfulness exercises, such as meditation (32) ____ yoga, to help reduce stress (33) ____.
+• Make time for friends and family. Social (34) ____ are vital for maintaining mental health.
+• Don't hesitate to (35) ____ to a mental health professional if you're feeling overwhelmed. It's okay to ask for support.
+        </div>
+        <div class="question" data-id="30" data-ans="C" data-title="Question 30 (Phần điền từ Tờ rơi)"><p><b>Question 30.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. Harmonizing</div><div class="option" onclick="check(this, 'B')">B. Analyzing</div><div class="option" onclick="check(this, 'C')">C. Prioritizing</div><div class="option" onclick="check(this, 'D')">D. Customizing</div></div></div>
+        <div class="question" data-id="31" data-ans="A" data-title="Question 31 (Phần điền từ Tờ rơi)"><p><b>Question 31.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. some</div><div class="option" onclick="check(this, 'B')">B. every</div><div class="option" onclick="check(this, 'C')">C. none</div><div class="option" onclick="check(this, 'D')">D. any</div></div></div>
+        <div class="question" data-id="32" data-ans="C" data-title="Question 32 (Phần điền từ Tờ rơi)"><p><b>Question 32.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. nor</div><div class="option" onclick="check(this, 'B')">B. yet</div><div class="option" onclick="check(this, 'C')">C. or</div><div class="option" onclick="check(this, 'D')">D. but</div></div></div>
+        <div class="question" data-id="33" data-ans="D" data-title="Question 33 (Phần điền từ Tờ rơi)"><p><b>Question 33.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. numbers</div><div class="option" onclick="check(this, 'B')">B. amounts</div><div class="option" onclick="check(this, 'C')">C. qualities</div><div class="option" onclick="check(this, 'D')">D. levels</div></div></div>
+        <div class="question" data-id="34" data-ans="B" data-title="Question 34 (Phần điền từ Tờ rơi)"><p><b>Question 34.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. communications</div><div class="option" onclick="check(this, 'B')">B. connections</div><div class="option" onclick="check(this, 'C')">C. engagements</div><div class="option" onclick="check(this, 'D')">D. interactions</div></div></div>
+        <div class="question" data-id="35" data-ans="D" data-title="Question 35 (Phần điền từ Tờ rơi)"><p><b>Question 35.</b></p><div class="options"><div class="option" onclick="check(this, 'A')">A. talk back</div><div class="option" onclick="check(this, 'B')">B. look forward</div><div class="option" onclick="check(this, 'C')">C. stand up</div><div class="option" onclick="check(this, 'D')">D. reach out</div></div></div>
+        <div class="nav-btns"><button onclick="nextPage(3)">Quay lại</button><button onclick="nextPage(5)">Trang tiếp theo</button></div>
+    </div>
+
+    <div id="page-5" class="page">
+        <div class="section-title">PHẦN V. ĐIỀN TỪ ĐOẠN VĂN (CÂU 36-40)</div>
+        <div class="passage">
+<b>The Mirror of Violence</b>
+The debate regarding the impact of media violence on youth behavior has raged for decades. Is the screen a mirror reflecting societal flaws, or a mold shaping them? Psychological research offers a complex picture.
+
+(36) ____, many parents fear that video games act as training simulators for aggression. The logic seems intuitive: repeated exposure to virtual brutality must surely dull the moral compass. However, a direct causal link remains elusive. While short-term spikes in aggressive thoughts are documented, longitudinal studies suggest that (37) ____ media consumption is just one of myriad factors. Family environment, mental health history, and peer influence play far more significant roles.
+
+In fact, some researchers argue for the <b>"catharsis theory,"</b> suggesting that (38) ____. Nevertheless, the subtlety of the impact should not be ignored. The real danger may not be immediate incitement to violence, but rather desensitization, (39) ____. Being exposed repeatedly to graphic imagery, viewers may gradually lose the capacity for empathy toward real-life victims. This emotional numbing creates a society where suffering is viewed with indifference rather than compassion.
+
+It is essential that media literacy (40) ____. Rather than simply banning content, we must equip young minds with the critical tools to deconstruct what they see, distinguishing between stylized fiction and the irreversible consequences of real-world harm.
+        </div>
+
+        <div class="question" data-id="36" data-ans="D" data-title="Question 36 (Bài đọc Mirror of Violence)"><p><b>Question 36.</b></p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. Concerning the boundary between fantasy and reality to blur</div>
+            <div class="option" onclick="check(this, 'B')">B. To concern the boundary between fantasy and reality blurring</div>
+            <div class="option" onclick="check(this, 'C')">C. Having been concerned about the boundary between fantasy and reality blurring</div>
+            <div class="option" onclick="check(this, 'D')">D. Concerned that the boundary between fantasy and reality is blurring</div>
+        </div></div>
+
+        <div class="question" data-id="37" data-ans="B" data-title="Question 37 (Bài đọc Mirror of Violence)"><p><b>Question 37.</b></p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. should other risk factors be controlled for</div>
+            <div class="option" onclick="check(this, 'B')">B. provided other risk factors be controlled for</div>
+            <div class="option" onclick="check(this, 'C')">C. had other risk factors been controlled for</div>
+            <div class="option" onclick="check(this, 'D')">D. were other risk factors to be controlled for</div>
+        </div></div>
+
+        <div class="question" data-id="38" data-ans="C" data-title="Question 38 (Bài đọc Mirror of Violence)"><p><b>Question 38.</b></p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. harmlessly releasing pent-up frustration virtual aggression allows users</div>
+            <div class="option" onclick="check(this, 'B')">B. users are allowed by virtual aggression to release pent-up frustration harmlessly</div>
+            <div class="option" onclick="check(this, 'C')">C. virtual aggression allows users to harmlessly release pent-up frustration</div>
+            <div class="option" onclick="check(this, 'D')">D. to release pent-up frustration harmlessly allows users virtual aggression</div>
+        </div></div>
+
+        <div class="question" data-id="39" data-ans="C" data-title="Question 39 (Bài đọc Mirror of Violence)"><p><b>Question 39.</b></p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. developed gradually over time</div>
+            <div class="option" onclick="check(this, 'B')">B. to develop gradually over time</div>
+            <div class="option" onclick="check(this, 'C')">C. which develops gradually over time</div>
+            <div class="option" onclick="check(this, 'D')">D. being developed gradually over time</div>
+        </div></div>
+
+        <div class="question" data-id="40" data-ans="A" data-title="Question 40 (Bài đọc Mirror of Violence)"><p><b>Question 40.</b></p><div class="options">
+            <div class="option" onclick="check(this, 'A')">A. be integrated into the school curriculum</div>
+            <div class="option" onclick="check(this, 'B')">B. integrated into the school curriculum</div>
+            <div class="option" onclick="check(this, 'C')">C. is integrated into the school curriculum</div>
+            <div class="option" onclick="check(this, 'D')">D. integrates into the school curriculum</div>
+        </div></div>
+
+        <div class="nav-btns"><button onclick="nextPage(4)">Quay lại</button><button onclick="finishExam()">NỘP BÀI</button></div>
+    </div>
+
+    <div id="page-result" class="page">
+        <h1>KẾT QUẢ BÀI THI</h1>
+        <div id="result-display" style="text-align: center; font-size: 24px; margin-top: 30px;"></div>
+        
+        <div id="wrong-answers-box" class="wrong-list" style="display: none;">
+            <h3>DANH SÁCH CÁC CÂU LÀM CHƯA CHÍNH XÁC:</h3>
+            <div id="wrong-details"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+            <button onclick="location.reload()">LÀM LẠI</button>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let studentName = "";
+        let studentAnswers = {}; // Lưu đáp án học sinh đã chọn
+        let answeredQuestions = new Set();
+        const totalQ = 40;
+
+        function startQuiz() {
+            studentName = document.getElementById('student-name').value;
+            if(!studentName) { alert("Vui lòng nhập tên!"); return; }
+            nextPage(1);
+        }
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + num).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function check(element, choice) {
+            let qDiv = element.closest('.question');
+            let qId = qDiv.getAttribute('data-id');
+            
+            if(answeredQuestions.has(qId)) return;
+
+            // Đánh dấu chọn (chỉ đổi màu hiển thị tạm thời, không báo đúng sai)
+            element.classList.add('selected');
+            studentAnswers[qId] = choice;
+            answeredQuestions.add(qId);
+
+            // Khóa các lựa chọn khác trong câu này
+            qDiv.querySelectorAll('.option').forEach(opt => opt.classList.add('locked'));
+        }
+
+        function finishExam() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-result').classList.add('active');
+            
+            score = 0;
+            let wrongHTML = "";
+            let hasWrong = false;
+
+            // Duyệt qua tất cả các câu hỏi để chấm điểm và thu thập câu sai
+            document.querySelectorAll('.question').forEach(qDiv => {
+                let qId = qDiv.getAttribute('data-id');
+                let correctAns = qDiv.getAttribute('data-ans');
+                let qTitle = qDiv.getAttribute('data-title');
+                let userAns = studentAnswers[qId] || "Chưa trả lời";
+
+                if(userAns === correctAns) {
+                    score++;
+                } else {
+                    hasWrong = true;
+                    wrongHTML += `
+                        <div class="wrong-item">
+                            <span class="wrong-q-title">${qTitle}</span><br>
+                            - Lựa chọn của bạn: <b>${userAns}</b> <span style="color: #e53e3e;">(Chưa chính xác)</span>
+                        </div>
+                    `;
+                }
+            });
+
+            // Hiển thị điểm số tổng kết
+            let finalPoint = (score / totalQ) * 10;
+            document.getElementById('result-display').innerHTML = `
+                <p>Học sinh: <b>${studentName}</b></p>
+                <p>Số câu trả lời đúng: <b>${score} / ${totalQ}</b></p>
+                <p style="font-size: 35px; color: #1a73e8;">ĐIỂM HỆ 10: <b>${finalPoint.toFixed(2)}</b></p>
+            `;
+
+            // Hiển thị danh sách các câu làm sai (nếu có)
+            if(hasWrong) {
+                document.getElementById('wrong-answers-box').style.display = 'block';
+                document.getElementById('wrong-details').innerHTML = wrongHTML;
+            } else {
+                document.getElementById('wrong-answers-box').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
